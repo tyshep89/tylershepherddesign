@@ -520,11 +520,28 @@ dl div:last-child{border-bottom:0}
 .roles{grid-column:1;grid-row:2}
 .jh{top:var(--lh,76px);padding-top:.7rem}
 }
-/* phones: keep scrolling text from showing in the strip under the status bar, above the sticky headers */
+.resume .track{touch-action:pan-y}
 @media (max-width:800px){
 .logo::before{content:"";position:absolute;left:-1rem;right:-1rem;bottom:100%;height:90px;background:var(--pg) fixed no-repeat,#ece7de;pointer-events:none}
-html::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 6px);z-index:26;pointer-events:none;background:var(--pg) fixed no-repeat,#ece7de}
 }
+/* More about me: label above, words wrapped round a drum */
+.resume .band{flex-direction:column;align-items:stretch;padding:1.1rem 0 1.3rem!important}
+.resume .lab{justify-content:center;padding:.1rem 1rem .5rem;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase}
+.resume .track{padding-left:0;height:5.4rem;perspective:640px;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.resume #band{display:flex;align-items:center;position:relative;transform-style:preserve-3d}
+.bgrp{display:inline-flex;flex:none;align-items:center}
+.bw{display:inline-block;flex:none;padding:0 2.2rem;font-size:1.6rem;font-weight:600;letter-spacing:.01em;white-space:nowrap;color:#8a6636;transform-origin:50% 50%;will-change:transform,opacity}
+.bw::after{content:"\2022";margin-left:2.2rem;opacity:.5}
+@media (max-width:640px){.bw{font-size:1.35rem;padding:0 1rem}.bw::after{margin-left:1rem}}
+.dock{background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.14) 55%,rgba(255,255,255,.3) 100%),rgba(244,238,228,.34);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(150,130,100,.2),0 14px 30px -14px rgba(60,50,30,.32),0 2px 6px rgba(60,50,30,.1)}
+.pill{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55));box-shadow:inset 0 1.5px 0 #fff,inset 0 -1px 0 rgba(150,130,100,.18),0 3px 8px -3px rgba(60,50,30,.25)}
+.resume .track{height:6.4rem}
+.bw{display:inline-flex;flex:none;padding:0 1.4rem;font-size:1.6rem;line-height:1.5;white-space:pre}
+.bw::after{content:none}
+.bc{display:inline-block;transform-origin:50% 55%;will-change:transform,opacity}
+.bc.bd{opacity:.5}
+.bw{will-change:auto}
+@media (max-width:640px){.bw{font-size:1.4rem;padding:0 .9rem}}
 </style>
 </head>
 <body>
@@ -963,10 +980,22 @@ html::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe
   var hLines=[].slice.call(document.querySelectorAll('#h1 .hl')),hExit=[],hBump=24,ab=$('about'),band=$('band'),ap=$('approach'),sn=[].slice.call(document.querySelectorAll('.nomatch')),ct=$('contact'),bar=document.querySelector('.band'),slot=$('slot'),bh=56;
   function clamp(v){return Math.max(0,Math.min(1,v))}
   var WORDS=['Curious','Problem solver','Systems thinker','UX and UI designer','Application developer','Team lead','Minimalist','Stoic','Dog person'],setW=1;
-  (function(){var t=WORDS.concat(WORDS).join('\u2003\u2003\u2022\u2003\u2003')+'\u2003\u2003\u2022\u2003\u2003';for(var i=0;i<2;i++){var e=document.createElement('span');e.textContent=t;e.style.display='inline-block';band.appendChild(e)}})();
-  function meas(){setW=band.firstChild.getBoundingClientRect().width||1;bh=bar.offsetHeight||56;slot.style.height='0px'}
+  var bItems=[],bOff=[],bTw=1,bVis=[];(function(){for(var i=0;i<2;i++){var e=document.createElement('span');e.className='bgrp';WORDS.concat(WORDS).forEach(function(w){var wd=document.createElement('span');wd.className='bw';(w+'\u00a0\u00a0\u2022\u00a0\u00a0').split('').forEach(function(ch,k,arr){var c=document.createElement('span');c.className='bc'+(k>=arr.length-3&&k<arr.length-2?' bd':'');c.textContent=ch;wd.appendChild(c);bItems.push(c)});e.appendChild(wd)});band.appendChild(e)}})();
+  function meas(){bItems.forEach(function(x){x.style.transform=''});setW=band.firstChild.getBoundingClientRect().width||1;bh=bar.offsetHeight||56;slot.style.height='0px';bTw=band.parentNode.clientWidth||innerWidth;var bb=band.getBoundingClientRect().left;bOff=bItems.map(function(x){var r=x.getBoundingClientRect();return r.left-bb+r.width/2});curve()}
+  /* the words ride a band that wraps round a drum: big and bright in the middle, shrinking, turning away and fading toward the edges */
+  function curve(){var mid=bTw/2,R=bTw*.4,n=bItems.length;for(var i=0;i<n;i++){var d=bOff[i]-bx-mid;if(d<-setW*.5)d+=setW*2;else if(d>setW*1.5)d-=setW*2;var th=d/R,el=bItems[i].style;if(th>1.45||th<-1.45){if(bVis[i]!==0){bVis[i]=0;el.visibility='hidden'}continue}if(bVis[i]!==1){bVis[i]=1;el.visibility='visible'}var c=Math.cos(th);el.transform='translateX('+(R*Math.sin(th)-d).toFixed(1)+'px) rotateY('+(-th*57.3).toFixed(1)+'deg) scale('+(.55+.65*c).toFixed(3)+')';el.opacity=(.15+.85*Math.pow(c,1.4)).toFixed(3)}}
   function pos(){return;var rem=document.documentElement.scrollHeight-innerHeight-scrollY,hide=1-Math.max(0,Math.min(1,rem/140));bar.style.transform='translateY('+(Math.max(document.getElementById('resume').getBoundingClientRect().top+(window.__tuck||0),innerHeight-bh)+hide*(bh+6))+'px)'}
-  var bx=0,bl=performance.now();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(function tk(t){bx=(bx+Math.min(64,t-bl)*.02)%setW;bl=t;band.style.transform='translateX('+(-bx).toFixed(1)+'px)';requestAnimationFrame(tk)});
+  var bx=0,bl=performance.now(),bHold=false,bRes=0,bV=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(function tk(t){var dt=Math.min(64,t-bl);if(bHold){}else if(t<bRes){bx=((bx+bV*dt)%setW+setW)%setW;bV*=Math.pow(.94,dt/16)}else{bx=(bx+dt*.02)%setW}bl=t;band.style.transform='translateX('+(-bx).toFixed(1)+'px)';curve();requestAnimationFrame(tk)});
+  /* swipe the strip sideways to read ahead or back; it coasts, then drifts on by itself again a moment after you let go */
+  (function(){var tr=band.parentNode,sx=0,sy=0,lx=0,lt=0,mode=0;
+    tr.addEventListener('touchstart',function(e){var p=e.touches[0];sx=lx=p.clientX;sy=p.clientY;lt=performance.now();mode=0;bV=0},{passive:true});
+    tr.addEventListener('touchmove',function(e){var p=e.touches[0],n=performance.now();
+      if(!mode){if(Math.abs(p.clientX-sx)>6&&Math.abs(p.clientX-sx)>Math.abs(p.clientY-sy)){mode=1;bHold=true}else if(Math.abs(p.clientY-sy)>6){mode=2}}
+      if(mode!==1)return;if(e.cancelable)e.preventDefault();
+      var dx=p.clientX-lx,dt=Math.max(1,n-lt);bx=((bx-dx)%setW+setW)%setW;band.style.transform='translateX('+(-bx).toFixed(1)+'px)';bV=bV*.6+(-dx/dt)*.4;lx=p.clientX;lt=n},{passive:false});
+    function end(){if(mode===1){bHold=false;bRes=performance.now()+1400}mode=0}
+    tr.addEventListener('touchend',end,{passive:true});tr.addEventListener('touchcancel',end,{passive:true});
+  })();
   meas();addEventListener('load',meas);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(meas);
   function hMeasure(){hLines.forEach(function(l){l.style.transform=''});if(hLines[0])hBump=Math.max(10,hLines[0].offsetHeight*.2);hExit=hLines.map(function(l){var r=l.getBoundingClientRect();return Math.max(60,r.bottom+window.scrollY+6)})}
   addEventListener('load',hMeasure);addEventListener('resize',hMeasure);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hMeasure);hMeasure();
