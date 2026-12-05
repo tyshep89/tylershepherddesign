@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -371,11 +370,11 @@ footer{padding:.9rem 0 1rem;color:#59627c;font-size:.9rem;background:var(--page)
 .work:not(.wide) .wcard{background:rgba(255,253,247,.5)}
 .cbg::before{background:radial-gradient(farthest-corner at 0% 0%,rgba(255,251,240,.8) 0%,rgba(222,199,158,.55) 100%) var(--bx,0) var(--by,0)/var(--bw,100%) var(--bh,100%) no-repeat}
 /* page background: a soft radial glow, lightest at the top middle, darkest out at the edges */
-:root{--page:#f0eadf;--pg:radial-gradient(ellipse 80vw 110vh at 50% 0,#e2d4bf 0%,#fdfbf6 100%)}
-body{background:var(--pg) fixed no-repeat,#e9dfcf}
+:root{--page:#f3eee7;--pg:radial-gradient(ellipse 80vw 110vh at 50% 0,#e8e1d6 0%,#fcfaf7 100%)}
+body{background:var(--pg) fixed no-repeat,#ece7de}
 body::before{display:none}
-.zone::before,.work::before{background:var(--pg) fixed no-repeat,#e9dfcf}
-.dark,.resume,.contact,footer,.co,.stk{background:var(--pg) fixed no-repeat,#e9dfcf}
+.zone::before,.work::before{background:var(--pg) fixed no-repeat,#ece7de}
+.dark,.resume,.contact,footer,.co,.stk{background:var(--pg) fixed no-repeat,#ece7de}
 .co{box-shadow:none}
 /* My approach: every step spans the full content width, the big number taking three quarters of the row and the text the last quarter, alternating sides */
 #approach .steps{display:block;padding:0}
@@ -407,9 +406,9 @@ body::before{display:none}
 .work:not(.wide) .wcard{background:rgba(255,253,247,.14)}
 .work:not(.wide) .wcard{background:rgba(255,253,247,.04)}
 #approach .shead h2,#work .shead h2,#resume .shead h2,.contact h2{color:#2A2520!important}
-.contact .cin h2{color:#2A2520!important}
+.contact .ctop .cin h2{color:#2A2520!important}
 #approach .shead h2,#work .shead h2,#resume .shead h2{font-size:clamp(2.8rem,10.5vw,7.6rem)}
-.dock{background:radial-gradient(farthest-corner at 0% 0%,rgba(253,251,246,.85) 0%,rgba(226,212,191,.85) 100%)}
+.dock{background:radial-gradient(farthest-corner at 0% 0%,rgba(252,250,247,.88) 0%,rgba(234,229,220,.88) 100%)}
 #approach .shead h2,#work .shead h2,#resume .shead h2,.contact h2{font-size:clamp(2.4rem,9vw,6.5rem)}
 .ov h2{font-size:clamp(2rem,6.4vw,5rem)}
 #approach .shead h2,#work .shead h2,#resume .shead h2,.contact h2{font-size:clamp(2.2rem,7vw,5.6rem)}
@@ -448,6 +447,62 @@ dl{border-top-width:1px}
 .tab.on,.tab.on:hover{color:#d49400}
 #approach .step .num{--num:#E85333;color:rgba(232,83,51,.08)}
 .cbg::after{box-shadow:inset 0 0 0 1px #CCC4BB,inset 0 3px 0 rgba(255,255,255,.95)}
+.pill{background:linear-gradient(180deg,#faf8f5,#efebe4)}
+/* top-lit shadows: fall from the bottom edge only */
+.ov{box-shadow:0 22px 22px -16px rgba(60,50,30,.32)}
+.work:not(.wide) .w:has(>.wcard)::before{box-shadow:0 22px 22px -16px rgba(60,50,30,.32)}
+.contact.full .ccard{filter:none}
+.contact .w:has(>.ccard)::before{content:"";position:absolute;top:0;bottom:0;left:calc(clamp(1.5rem,4vw,4rem) + var(--rail));right:calc(clamp(1.5rem,4vw,4rem) + var(--rail));border-radius:28px;box-shadow:0 22px 22px -16px rgba(60,50,30,.32);pointer-events:none;opacity:0;transition:opacity .2s ease-out}
+.contact.full .w:has(>.ccard)::before{opacity:1}
+.cbg::before{background:radial-gradient(farthest-corner at 0% 0%,rgba(255,255,255,.98) 0%,rgba(247,243,237,.95) 100%) var(--bx,0) var(--by,0)/var(--bw,100%) var(--bh,100%) no-repeat}
+/* slate contact card */
+.cbg::before{background:radial-gradient(farthest-corner at 0% 0%,#7a8596 0%,#4a5462 55%,#2f3742 100%) var(--bx,0) var(--by,0)/var(--bw,100%) var(--bh,100%) no-repeat}
+.cbg::after{box-shadow:inset 0 0 0 1px #CCC4BB,inset 0 3px 0 rgba(255,255,255,.35)}
+.contact .ctop .cin,.contact .ctop .cin h2,.contact .ctop .cin p,.contact .ctop .shead p,.contact .ctop .cin a{color:#f6f3ee!important}
+/* yellow contact card */
+.cbg::before{background:radial-gradient(farthest-corner at 0% 0%,#ffe08a 0%,#ffc933 55%,#f0b000 100%) var(--bx,0) var(--by,0)/var(--bw,100%) var(--bh,100%) no-repeat}
+.cbg::after{box-shadow:inset 0 0 0 1px #CCC4BB,inset 0 3px 0 rgba(255,255,255,.7)}
+.contact .ctop .cin,.contact .ctop .cin h2,.contact .ctop .cin p,.contact .ctop .shead p,.contact .ctop .cin a{color:#2A2520!important}
+.cbg::after{box-shadow:inset 0 3px 0 rgba(255,255,255,.7)}
+.cbg::after{box-shadow:inset 0 0 0 1px #C98F00,inset 0 3px 0 rgba(255,255,255,.7)}
+.work:not(.wide) .wcard{background:linear-gradient(135deg,rgba(255,236,170,.82) 0%,rgba(255,214,102,.8) 100%)}
+.work:not(.wide) .wcard{background:linear-gradient(135deg,rgba(255,213,84,.92) 0%,rgba(255,201,51,.92) 100%)}
+.work .wt small{background:#fff}
+/* separate work cards (closed state) */
+.work:not(.wide) .wcard{background:none;clip-path:inset(-30px -80px -90px -80px)}
+.work:not(.wide) .wcard::before{box-shadow:none}
+.work:not(.wide) .w:has(>.wcard)::before{display:none}
+.work:not(.wide) .wcard .wk{clip-path:inset(-30px calc(-1 * clamp(1.4rem,3vw,3rem) - 40px) -90px)}
+.work:not(.wide) .wk+.wk{margin-top:1.6rem;border-top:0}
+.work:not(.wide) .wk::before,.work:not(.wide) .wk+.wk::before,.work:not(.wide) .wk:not(:first-child)::before{left:calc(-1 * clamp(1.4rem,3vw,3rem));right:calc(-1 * clamp(1.4rem,3vw,3rem));border-radius:28px;background:linear-gradient(135deg,rgba(255,213,84,.92) 0%,rgba(255,201,51,.92) 100%);box-shadow:inset 0 0 0 1px #CCC4BB,inset 0 3px 0 rgba(255,255,255,.6),0 22px 22px -16px rgba(60,50,30,.32);-webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1)}
+.work:not(.wide) .wk:not(.soon)::after{border-radius:28px}
+.work.wide .wt small{background:#ffc933}
+.work:not(.wide) .wcard{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+body::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .27 0 0 0 1.1 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E") 0 0/240px 240px repeat,linear-gradient(180deg,rgba(225,205,170,0) 0%,rgba(225,205,170,.2) 100%)}
+/* foggy window work cards */
+.work:not(.wide) .wk::before,.work:not(.wide) .wk+.wk::before,.work:not(.wide) .wk:not(:first-child)::before{background:radial-gradient(ellipse 70% 90% at 15% 0%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 70%),radial-gradient(ellipse 60% 80% at 90% 110%,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 70%),linear-gradient(135deg,rgba(255,226,140,.62) 0%,rgba(255,208,72,.55) 100%);-webkit-backdrop-filter:blur(22px) saturate(1.25) brightness(1.06);backdrop-filter:blur(22px) saturate(1.25) brightness(1.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 3px 0 rgba(255,255,255,.7),inset 0 0 38px rgba(255,255,255,.28),0 22px 22px -16px rgba(60,50,30,.32)}
+/* vibrant see-through yellow work cards */
+.work:not(.wide) .wk::before,.work:not(.wide) .wk+.wk::before,.work:not(.wide) .wk:not(:first-child)::before{background:linear-gradient(135deg,rgba(255,216,92,.66) 0%,rgba(255,201,51,.62) 100%);-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2);box-shadow:inset 0 0 0 1px #CCC4BB,inset 0 3px 0 rgba(255,255,255,.6),0 22px 22px -16px rgba(60,50,30,.32)}
+.work:not(.wide) .wcard,.work:not(.wide) .wcard .wk{clip-path:none}
+/* mobile: bottom nav, full width content */
+@media (max-width:640px){
+html{--rail:0px;overflow-x:clip}
+body{padding-bottom:84px;overflow-x:clip}
+.work.wide{overflow-x:clip}
+.rail{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:0;right:0;width:auto;justify-content:center}
+.dock{flex-direction:row;padding:6px;gap:4px}
+.tab{width:48px;height:44px}
+.pill{left:0;top:6px}
+.tab span,.dl span{display:none}
+.rail.hold .dock,html:has(.work.wide) .rail .dock{transform:translateY(40px) scale(.9)}
+.rail.hold.peek .dock{transform:none}
+.ov{--pad:1.35rem}
+.hero .w{padding-left:16px;padding-right:16px}
+.hero h1{font-size:18vw;white-space:normal;line-height:.95}
+.lede{font-size:1.3rem}
+#approach .step .num,#approach .step.r .num{transform:none!important;font-size:5.5rem;margin-bottom:.4rem}
+.dl{right:14px;top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -792,7 +847,7 @@ dl{border-top-width:1px}
     cv.width=VW*dp;cv.height=VH*dp;g.setTransform(dp,0,0,dp,0,0);
     BH=Math.min(780,VH*.78);BW=Math.min(1000,VW*.9);u=Math.min(VW<800?VW*.84/COLS:42,VH*.047,BH*.88/R,BW*.92/COLS);var q1=document.getElementById('h1').getBoundingClientRect(),hwe=document.querySelector('.hero .w'),hr=hwe.getBoundingClientRect(),hcs=getComputedStyle(hwe),ocs=getComputedStyle(ovEl),sy0=window.scrollY,HB=q1.bottom+sy0;
     TL=hr.left+(parseFloat(hcs.paddingLeft)||0);TR=hr.right-(parseFloat(hcs.paddingRight)||0);TW=TR-TL;CPL=parseFloat(ocs.paddingLeft)||40;
-    u=Math.max(10,Math.min(VW<800?TW*.92/COLS:46,TW*.9/COLS));
+    u=VW<800?Math.max(10,VW*.95/COLS):Math.max(10,Math.min(46,TW*.9/COLS));SC=VW<800?2.3:1;
     hsEl.style.height=Math.max(VH*.92,R*u*Math.cos(F1)+2*GP)+'px';
     var TT=24,TB=Math.max(TT+80,VH-14),TY=(TT+TB)/2,hsr0=hsEl.getBoundingClientRect();WYb=hsr0.top+sy0+hsr0.height/2;BLD=Math.max(300,WYb-VH*.5);OX=(TL+TR)/2-VW/2;OY=WYb-VH*.5;HD=Math.max(60,TB-TT);
     YC=(VH*.5+R*u/2*Math.cos(F0)-TY)/Math.sin(F0);pile();
@@ -977,7 +1032,7 @@ dl{border-top-width:1px}
       if(i===kc)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current');
     });
     rail.classList.toggle('hold',sec[1]>H*.5&&k===0);
-    var pl=document.getElementById('pill'),at=tabs[kc];if(pl)pl.style.opacity=(at&&at.offsetParent)?1:0;if(pl&&at&&at.offsetParent){pl.style.height=at.offsetHeight+'px';pl.style.width=at.offsetWidth+'px';pl.style.transform='translateY('+at.offsetTop+'px)'}
+    var pl=document.getElementById('pill'),at=tabs[kc];if(pl)pl.style.opacity=(at&&at.offsetParent)?1:0;if(pl&&at&&at.offsetParent){pl.style.height=at.offsetHeight+'px';pl.style.width=at.offsetWidth+'px';pl.style.transform=(getComputedStyle(at.parentNode).flexDirection==='row')?'translateX('+at.offsetLeft+'px)':'translateY('+at.offsetTop+'px)'}
   }
   function req(){if(!busy){busy=true;requestAnimationFrame(function(){layout();busy=false})}}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);
@@ -1461,7 +1516,7 @@ dl{border-top-width:1px}
   var work=document.getElementById('work'),card=document.getElementById('wcard'),wks=[].slice.call(document.querySelectorAll('#work .wk'));
   if(!work||!card||!wks.length)return;
   function measure(){
-    var p=card.parentNode,r=p.getBoundingClientRect(),cs=getComputedStyle(p),rail=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rail'))||88,
+    var p=card.parentNode,r=p.getBoundingClientRect(),cs=getComputedStyle(p),rail=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rail')),rail=isNaN(rail)?88:rail,
         left=r.left+(parseFloat(cs.paddingLeft)||0),right=r.right-(parseFloat(cs.paddingRight)||0);
     card.style.setProperty('--exL',(-left).toFixed(1)+'px');card.style.setProperty('--exR',(right-document.documentElement.clientWidth).toFixed(1)+'px');
   }
@@ -1583,5 +1638,3 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);add
 </script>
 </body>
 </html>
-
-</body></html>
